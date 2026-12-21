@@ -1,5 +1,6 @@
-/* Service Worker - Reporte de Gluten (GF) v1.0.1 */
-const CACHE_NAME = 'reporte-gluten-gf-v1.0.1';
+/* Service Worker - Reporte de Gluten (GF) v1.1.0 */
+const SW_VERSION = 'v1.1.0';
+const CACHE_NAME = 'reporte-gluten-gf-' + SW_VERSION;
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,7 +14,13 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+      .then((cache) => Promise.all(
+        CORE_ASSETS.map((url) =>
+          fetch(new Request(url, { cache: 'reload' }))
+            .then((res) => (res && res.status === 200 ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -27,6 +34,12 @@ self.addEventListener('activate', (event) => {
           .map((oldKey) => caches.delete(oldKey))
       ))
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: false }))
+      .then((clients) => {
+        clients.forEach((client) => {
+          try { client.postMessage({ type: 'SW_UPDATED', version: SW_VERSION }); } catch (_) {}
+        });
+      })
   );
 });
 
@@ -43,8 +56,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first strategy: siempre busca la versión más reciente online,
-  // y si no hay señal en planta usa el caché offline.
+  // Network-first sin caché HTTP: siempre trae los últimos cambios online
+  // y usa el caché offline solo cuando no hay conexión en planta.
   event.respondWith(
     fetch(req, { cache: 'no-store' })
       .then((res) => {
