@@ -1,0 +1,32 @@
+{
+  "name": "Reporte de Gluten — Planta Chivacoa",
+  "short_name": "Reporte GF",
+  "description": "PWA del Laboratorio Gluten Free para análisis cuantitativo, inspecciones de limpieza con fotos, hisopados y muestreos (WhatsApp).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F5FA",
+  "theme_color": "#003B8E",
+  "lang": "es-VE",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
