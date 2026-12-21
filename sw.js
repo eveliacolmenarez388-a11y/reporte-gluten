@@ -1,5 +1,5 @@
-/* Service Worker - Reporte de Gluten (GF) v1.1.0 */
-const SW_VERSION = 'v1.1.0';
+/* Service Worker - Reporte de Gluten (GF) v1.2.0 */
+const SW_VERSION = 'v1.2.0';
 const CACHE_NAME = 'reporte-gluten-gf-' + SW_VERSION;
 const CORE_ASSETS = [
   './',
