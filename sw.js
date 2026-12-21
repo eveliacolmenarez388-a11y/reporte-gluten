@@ -1,13 +1,13 @@
-/* Service Worker - Reporte de Gluten (GF) v1.0.0 */
-const CACHE_NAME = 'reporte-gluten-gf-v1.0.0';
+/* Service Worker - Reporte de Gluten (GF) v1.0.1 */
+const CACHE_NAME = 'reporte-gluten-gf-v1.0.1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg',
-  './icon-192.png',
-  './icon-512.png',
-  './apple-touch-icon.png'
+  './gf-icon.svg',
+  './gf-icon-192.png',
+  './gf-icon-512.png',
+  './gf-apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
