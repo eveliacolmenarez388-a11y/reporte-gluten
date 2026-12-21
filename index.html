@@ -831,58 +831,84 @@
     .st-pill.active-pos { background: var(--err-bg); border-color: var(--err); color: var(--err); }
     .st-pill.active-pend { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
 
-    /* Sampling rows */
+    /* Sampling rows (responsive: nombre completo siempre visible en el móvil) */
     .samp-row {
       display: grid;
-      grid-template-columns: 28px 1fr 102px 36px 42px;
+      grid-template-columns: 28px minmax(150px, 1fr) 30px 124px 38px 44px;
+      grid-template-areas: "chk name del time now st";
       gap: 6px;
       align-items: center;
-      padding: 7px 0;
+      padding: 8px 0;
       border-bottom: 1px solid #ECF1F7;
     }
     .samp-row:last-of-type { border-bottom: none; }
     .samp-row input[type="checkbox"] {
-      width: 21px;
-      height: 21px;
+      grid-area: chk;
+      width: 22px;
+      height: 22px;
+      margin: 0;
       accent-color: var(--blue-700);
       cursor: pointer;
     }
+    .samp-name {
+      grid-area: name;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.25;
+      color: var(--text);
+      min-width: 0;
+      word-break: break-word;
+    }
+    .samp-row.unchecked .samp-name { color: var(--muted); font-weight: 600; }
+    .samp-row .samp-del {
+      grid-area: del;
+      justify-self: end;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
     .samp-row input[type="time"] {
-      height: 36px;
+      grid-area: time;
+      height: 38px;
       border: 1.5px solid var(--border);
       border-radius: 8px;
-      padding: 0 4px;
+      padding: 0 8px;
       background: #FAFBFD;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       width: 100%;
     }
     .samp-row input[type="time"]:disabled { opacity: 0.48; }
     .samp-row .now-btn {
-      height: 36px;
+      grid-area: now;
+      height: 38px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--blue-50);
-      font-size: 15px;
+      font-size: 16px;
       cursor: pointer;
     }
     .samp-row .samp-st {
-      height: 36px;
+      grid-area: st;
+      height: 38px;
       border: 1.5px solid var(--border);
       border-radius: 8px;
       background: #FFFFFF;
-      font-size: 15px;
+      font-size: 16px;
       cursor: pointer;
     }
-    .samp-name {
-      font-weight: 700;
-      font-size: 13.5px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      min-width: 0;
+    @media (max-width: 560px) {
+      .samp-row {
+        grid-template-columns: 28px 1fr 40px 46px;
+        grid-template-areas:
+          "chk name name del"
+          ".   time now  st";
+        gap: 6px 8px;
+        padding: 10px 0;
+      }
     }
-    .samp-row.unchecked .samp-name { color: var(--muted); font-weight: 600; }
 
     /* WhatsApp Preview */
     .preview-box {
@@ -1047,14 +1073,32 @@
   <header class="app-header">
     <div class="header-row">
       <div class="brand">
-        <img src="./gf-icon.svg" alt="GF" class="brand-icon" />
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-label="GF" role="img">
+          <defs>
+            <linearGradient id="gfHdrBg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0A5FCC"/>
+              <stop offset="100%" stop-color="#002862"/>
+            </linearGradient>
+            <radialGradient id="gfHdrGlow" cx="50%" cy="34%" r="52%">
+              <stop offset="0%" stop-color="#78B9FF" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#78B9FF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="512" height="512" rx="96" fill="url(#gfHdrBg)"/>
+          <rect width="512" height="512" rx="96" fill="url(#gfHdrGlow)"/>
+          <circle cx="256" cy="256" r="196" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="16"/>
+          <path d="M 135 410 A 196 196 0 0 0 377 410" fill="none" stroke="#EBB23E" stroke-width="18" stroke-linecap="round"/>
+          <path d="M203.0875 224.27499999999998H272.38750000000005V310.9Q260.01250000000005 315.175 243.925 317.875Q227.8375 320.575 210.28750000000002 320.575Q187.1125 320.575 169.675 311.575Q152.2375 302.575 142.45 284.125Q132.6625 265.675 132.6625 237.54999999999998Q132.6625 212.34999999999997 142.33749999999998 193.89999999999998Q152.0125 175.45 170.8 165.4375Q189.5875 155.42499999999998 217.03750000000002 155.42499999999998Q232.1125 155.42499999999998 245.6125 158.23749999999998Q259.1125 161.04999999999998 269.01250000000005 165.54999999999998L255.2875 199.52499999999998Q246.7375 195.25 237.28750000000002 193.11249999999998Q227.8375 190.97499999999997 217.2625 190.97499999999997Q202.8625 190.97499999999997 194.0875 197.49999999999997Q185.3125 204.02499999999998 181.375 214.825Q177.4375 225.625 177.4375 238.67499999999998Q177.4375 261.175 186.8875 272.9875Q196.3375 284.8 213.8875 284.8Q217.7125 284.8 223.22500000000002 284.2375Q228.7375 283.675 231.66250000000002 283.0V257.8H203.0875Z M327.1375 318.325H284.3875V157.67499999999998H379.3375V192.54999999999998H327.1375V223.14999999999998H375.2875V258.025H327.1375Z" fill="#00163E" fill-opacity="0.45" transform="translate(0, 7)"/>
+          <path d="M203.0875 224.27499999999998H272.38750000000005V310.9Q260.01250000000005 315.175 243.925 317.875Q227.8375 320.575 210.28750000000002 320.575Q187.1125 320.575 169.675 311.575Q152.2375 302.575 142.45 284.125Q132.6625 265.675 132.6625 237.54999999999998Q132.6625 212.34999999999997 142.33749999999998 193.89999999999998Q152.0125 175.45 170.8 165.4375Q189.5875 155.42499999999998 217.03750000000002 155.42499999999998Q232.1125 155.42499999999998 245.6125 158.23749999999998Q259.1125 161.04999999999998 269.01250000000005 165.54999999999998L255.2875 199.52499999999998Q246.7375 195.25 237.28750000000002 193.11249999999998Q227.8375 190.97499999999997 217.2625 190.97499999999997Q202.8625 190.97499999999997 194.0875 197.49999999999997Q185.3125 204.02499999999998 181.375 214.825Q177.4375 225.625 177.4375 238.67499999999998Q177.4375 261.175 186.8875 272.9875Q196.3375 284.8 213.8875 284.8Q217.7125 284.8 223.22500000000002 284.2375Q228.7375 283.675 231.66250000000002 283.0V257.8H203.0875Z M327.1375 318.325H284.3875V157.67499999999998H379.3375V192.54999999999998H327.1375V223.14999999999998H375.2875V258.025H327.1375Z" fill="#FFFFFF"/>
+          <rect x="180" y="346" width="152" height="14" rx="7" fill="#EBB23E"/>
+        </svg>
         <div style="min-width:0;">
           <div class="brand-title">Reporte de Gluten</div>
-          <div class="brand-sub">Planta Chivacoa · Laboratorio Gluten Free</div>
+          <div class="brand-sub">Planta Chivacoa · Lab. Gluten Free</div>
         </div>
       </div>
       <div class="header-actions">
-        <span class="ver-badge" id="verBadge">v1.3</span>
+        <span class="ver-badge" id="verBadge">v1.4</span>
         <button class="icon-btn" id="btnSettings" aria-label="Configuración" title="Configuración">⚙️</button>
       </div>
     </div>
@@ -1262,7 +1306,7 @@
 
     <footer class="app-footer">
       <div><strong>Desarrollado por:</strong> David Ortiz · Evelia Colmenarez · Rafael Torres</div>
-      <div>Laboratorio Gluten Free · Planta Chivacoa · <strong>v1.3 — Diciembre 2026</strong></div>
+      <div>Laboratorio Gluten Free · Planta Chivacoa · <strong>v1.4 — Diciembre 2026</strong></div>
       <div style="margin-top:4px;">
         <button type="button" class="link-btn" id="btnCheckUpdate">🔄 Buscar actualización</button>
         <span>·</span>
@@ -1392,8 +1436,8 @@
   (function () {
     'use strict';
 
-    const APP_VERSION = 'v1.3';
-    const SCHEMA_VERSION = '1.3';
+    const APP_VERSION = 'v1.4';
+    const SCHEMA_VERSION = '1.4';
     const STORAGE_KEY = 'reporte_gluten_gf_state_v1';
     const LOGO_STORAGE_KEY = 'reporte_gluten_gf_logo_v1';
 
@@ -1436,7 +1480,8 @@
         rov: ['ROV 1', 'ROV 2'],
         sig: ['SIG 6', 'SIG 7', 'SIG 8', 'SIG 9', 'SIG 10', 'SIG 11'],
         fabrica: [
-          'Desgerminación', 'Desgerminación 3',
+          'Planta 3', 'Desgerminación 3',
+          'Planta 4', 'Desgerminación 4',
           'Laminación 1', 'Laminación 4', 'Laminación 5',
           'Molienda 1', 'Molienda 2', 'Molienda 3'
         ]
@@ -1625,15 +1670,55 @@
               r.detail = 'Limpieza de mallas 9 mm';
             }
           });
-          if (merged.pppt && Array.isArray(merged.pppt.fabrica)) {
-            merged.pppt.fabrica = merged.pppt.fabrica.filter(it => !/^planta\b/i.test((it.name || '').trim()));
-          }
         }
         if (merged.schemaVersion !== SCHEMA_VERSION) {
           if (merged.session) delete merged.session.analyst;
           if (!merged.schemaVersion || merged.schemaVersion === '1.0' || merged.schemaVersion === '1.1') {
             merged.activeTab = 'pppt';
           }
+          // Migración v1.4: asegurar y ordenar FÁBRICA (Planta 3, Desgerminación 3, Planta 4, Desgerminación 4, ...)
+          const normFab = (s) => String(s || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const currentFab = (merged.pppt && Array.isArray(merged.pppt.fabrica)) ? merged.pppt.fabrica : [];
+          const byKey = new Map();
+          currentFab.forEach((it) => {
+            if (!it || typeof it !== 'object') return;
+            const k = normFab(it.name);
+            if (!k) return;
+            if (!byKey.has(k)) byKey.set(k, { ...it });
+          });
+          // Compatibilidad con registros viejos "Desgerminación" sin número -> pasan a "Desgerminación 4"
+          if (byKey.has('desgerminacion') && !byKey.has('desgerminacion 4')) {
+            const oldDesg = byKey.get('desgerminacion');
+            oldDesg.name = 'Desgerminación 4';
+            byKey.set('desgerminacion 4', oldDesg);
+          }
+          byKey.delete('desgerminacion');
+
+          const usedKeys = new Set();
+          const nextFab = DEFAULTS.pppt.fabrica.map((label) => {
+            const k = normFab(label);
+            usedKeys.add(k);
+            if (byKey.has(k)) {
+              const existing = byKey.get(k);
+              return { ...existing, name: label };
+            }
+            return { id: uid('pf'), name: label, checked: false, time: '', st: 'ok' };
+          });
+          // Conservar cualquier otro punto personalizado que el usuario haya agregado manualmente
+          currentFab.forEach((it) => {
+            if (!it || typeof it !== 'object') return;
+            const k = normFab(it.name);
+            if (!k || k === 'desgerminacion' || usedKeys.has(k)) return;
+            usedKeys.add(k);
+            nextFab.push(it);
+          });
+          if (!merged.pppt) merged.pppt = { ...base.pppt };
+          merged.pppt.fabrica = nextFab;
           merged.schemaVersion = SCHEMA_VERSION;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (_) {}
         }
@@ -3138,7 +3223,7 @@
       const groups = [
         { key: 'rov', tag: 'EMPAQUE · Máquinas Rovemas', addPh: 'Ej: ROV 3' },
         { key: 'sig', tag: 'EMPAQUE · Máquinas SIG', addPh: 'Ej: SIG 12' },
-        { key: 'fabrica', tag: 'FÁBRICA', addPh: 'Ej: Laminación 2 / Desgerminación 4' }
+        { key: 'fabrica', tag: 'FÁBRICA', addPh: 'Ej: Laminación 2 / Molienda 4' }
       ];
 
       const wrap = document.getElementById('ppptSections');
@@ -3152,14 +3237,12 @@
         state.pppt[g.key].forEach((it, idx) => {
           html += `
             <div class="samp-row ${it.checked ? '' : 'unchecked'}">
-              <input type="checkbox" ${it.checked ? 'checked' : ''} data-pp-chk="${g.key}:${idx}" />
-              <div class="samp-name">
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(it.name)}</span>
-                <button type="button" class="del-mini" data-pp-del="${g.key}:${idx}" title="Eliminar">×</button>
-              </div>
-              <input type="time" value="${esc(it.time)}" data-pp-time="${g.key}:${idx}" ${it.checked ? '' : 'disabled'} />
-              <button type="button" class="now-btn" data-pp-now="${g.key}:${idx}" title="Hora actual">🕐</button>
-              <button type="button" class="samp-st" data-pp-st="${g.key}:${idx}" title="Estado">${statusEmoji(it.st)}</button>
+              <input type="checkbox" ${it.checked ? 'checked' : ''} data-pp-chk="${g.key}:${idx}" aria-label="${esc(it.name)}" />
+              <div class="samp-name">${esc(it.name)}</div>
+              <button type="button" class="del-mini samp-del" data-pp-del="${g.key}:${idx}" title="Eliminar ${esc(it.name)}" aria-label="Eliminar ${esc(it.name)}">×</button>
+              <input type="time" value="${esc(it.time)}" data-pp-time="${g.key}:${idx}" ${it.checked ? '' : 'disabled'} aria-label="Hora ${esc(it.name)}" />
+              <button type="button" class="now-btn" data-pp-now="${g.key}:${idx}" title="Hora actual" aria-label="Hora actual ${esc(it.name)}">🕐</button>
+              <button type="button" class="samp-st" data-pp-st="${g.key}:${idx}" title="Estado" aria-label="Estado ${esc(it.name)}">${statusEmoji(it.st)}</button>
             </div>
           `;
         });
