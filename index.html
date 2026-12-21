@@ -192,15 +192,9 @@
       padding: 10px 12px;
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: auto 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       align-items: end;
-    }
-    @media (max-width: 560px) {
-      .session-card {
-        grid-template-columns: 1fr 1fr;
-      }
-      .session-field.shift-field { grid-column: 1 / -1; }
     }
     .session-field label {
       display: block;
@@ -1002,7 +996,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <span class="ver-badge" id="verBadge">v1.1</span>
+        <span class="ver-badge" id="verBadge">v1.2</span>
         <button class="icon-btn" id="btnSettings" aria-label="Configuración" title="Configuración">⚙️</button>
       </div>
     </div>
@@ -1022,16 +1016,12 @@
   <!-- Global Session Bar -->
   <div class="session-bar">
     <div class="session-card">
-      <div class="session-field shift-field">
+      <div class="session-field">
         <label>Turno</label>
         <div class="shift-toggle" role="group" aria-label="Selector de turno">
           <button type="button" data-shift="6-18" id="shift618">6-18</button>
           <button type="button" data-shift="18-6" id="shift186">18-6</button>
         </div>
-      </div>
-      <div class="session-field">
-        <label for="globalAnalyst">Analista (marca de agua)</label>
-        <input type="text" id="globalAnalyst" placeholder="Ej: Alex / Rafael" autocomplete="name" />
       </div>
       <div class="session-field">
         <label for="globalDate">Fecha</label>
@@ -1043,74 +1033,61 @@
   <!-- Navigation Tabs -->
   <nav class="tabs-sticky" aria-label="Módulos del reporte">
     <div class="tabs-scroll" id="tabsBar">
-      <button type="button" class="tab-btn active" data-tab="cuantitativo">📊 Cuantitativo</button>
+      <button type="button" class="tab-btn active" data-tab="pppt">📦 PP y PT</button>
+      <button type="button" class="tab-btn" data-tab="hisopados">🧪 Hisopados</button>
       <button type="button" class="tab-btn" data-tab="mallas">🔬 Mallas Desg.</button>
       <button type="button" class="tab-btn" data-tab="r1r2">🌾 R1 y R2</button>
-      <button type="button" class="tab-btn" data-tab="hisopados">🧪 Hisopados</button>
-      <button type="button" class="tab-btn" data-tab="pppt">📦 PP y PT</button>
+      <button type="button" class="tab-btn" data-tab="cuantitativo">📊 Cuantitativo</button>
     </div>
   </nav>
 
   <main class="main">
 
-    <!-- TAB 1: ANALISIS CUANTITATIVO DE GLUTEN -->
-    <section class="tab-panel active" id="panel-cuantitativo">
-      <div class="info-strip" id="quantLimitsStrip"></div>
-      <div id="quantSections"></div>
-
+    <!-- TAB 1: MUESTREOS DE PP Y PT -->
+    <section class="tab-panel active" id="panel-pppt">
       <div class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">📝 Mensaje de cierre</h3>
-            <p class="card-sub">Se genera automático según resultados; puedes editarlo si lo necesitas.</p>
+            <h3 class="card-title">📦 Muestreo PP y PT</h3>
+            <p class="card-sub">Marca solo las líneas muestreadas; subgrupos vacíos se ocultan.</p>
           </div>
-          <button type="button" class="btn btn-sm" id="btnResetQuantClose">Auto</button>
+          <button type="button" class="btn btn-sm btn-danger-soft" id="btnPpptClear">🧹 Limpiar</button>
         </div>
-        <div class="field mb-0">
-          <input type="text" id="quantClosing" placeholder="Ej: Resultados en control" />
+
+        <div class="form-2 stack-xs">
+          <div class="field mb-0">
+            <label for="ppptGreeting">Saludo</label>
+            <select id="ppptGreeting">
+              <option value="auto">Auto (según hora)</option>
+              <option value="Buenos días,">Buenos días</option>
+              <option value="Buenas tardes,">Buenas tardes</option>
+              <option value="Buenas noches,">Buenas noches</option>
+              <option value="none">Sin saludo</option>
+            </select>
+          </div>
+          <div class="field mb-0">
+            <label for="ppptClosing">Nota de cierre</label>
+            <input type="text" id="ppptClosing" />
+          </div>
         </div>
       </div>
+
+      <div id="ppptSections"></div>
 
       <div class="card">
         <div class="card-head">
           <h3 class="card-title">💬 Vista previa WhatsApp</h3>
-          <div class="btn-row" id="quantSummaryPills"></div>
+          <span class="pill-stat" id="ppptCountPill">0 muestras</span>
         </div>
-        <div class="preview-box" id="quantPreview"></div>
+        <div class="preview-box" id="ppptPreview"></div>
         <div class="btn-grid-2">
-          <button type="button" class="btn btn-soft" data-copy="quantPreview">📋 Copiar</button>
-          <button type="button" class="btn btn-wa" data-wa="quantPreview">💬 Enviar WhatsApp</button>
-        </div>
-        <div class="btn-row mt-8" style="justify-content:flex-end;">
-          <button type="button" class="btn btn-sm btn-danger-soft" id="btnClearQuant">🧹 Limpiar valores</button>
+          <button type="button" class="btn btn-soft" data-copy="ppptPreview">📋 Copiar</button>
+          <button type="button" class="btn btn-wa" data-wa="ppptPreview">💬 Enviar WhatsApp</button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: INSPECCION DE LIMPIEZA DE MALLAS EN DESGERMINACION -->
-    <section class="tab-panel" id="panel-mallas">
-      <div class="info-strip">
-        <span>🔬 <strong>Limpieza de mallas en Desgerminación</strong> — Agrega varias fotos con <strong>+</strong> y genera la lámina lista para WhatsApp.</span>
-      </div>
-      <div id="mallasContainer"></div>
-      <div class="btn-row" style="margin-bottom:14px;">
-        <button type="button" class="btn btn-primary" id="btnAddMallasCard" style="width:100%;">➕ Agregar otra inspección de mallas</button>
-      </div>
-    </section>
-
-    <!-- TAB 3: INSPECCION DE LIMPIEZA EN R1 Y R2 -->
-    <section class="tab-panel" id="panel-r1r2">
-      <div class="info-strip">
-        <span>🌾 <strong>Limpieza en Recepción 1 y 2</strong> — Soporta R1, R2 o ambas con fotos <strong>+</strong> y lámina HD para WhatsApp.</span>
-      </div>
-      <div id="r1r2Container"></div>
-      <div class="btn-grid-2" style="margin-bottom:14px;">
-        <button type="button" class="btn btn-primary" id="btnAddR1Card">➕ Agregar R1</button>
-        <button type="button" class="btn btn-soft" id="btnAddR2Card">➕ Agregar R2</button>
-      </div>
-    </section>
-
-    <!-- TAB 4: HISOPADOS -->
+    <!-- TAB 2: HISOPADOS -->
     <section class="tab-panel" id="panel-hisopados">
       <div class="subtabs" role="tablist">
         <button type="button" class="subtab-btn active" data-swab="personal">👤 Personal</button>
@@ -1159,53 +1136,66 @@
       </div>
     </section>
 
-    <!-- TAB 5: MUESTREOS DE PP Y PT -->
-    <section class="tab-panel" id="panel-pppt">
+    <!-- TAB 3: INSPECCION DE LIMPIEZA DE MALLAS EN DESGERMINACION -->
+    <section class="tab-panel" id="panel-mallas">
+      <div class="info-strip">
+        <span>🔬 <strong>Limpieza de mallas en Desgerminación</strong> — Agrega varias fotos con <strong>+</strong> y genera la lámina lista para WhatsApp.</span>
+      </div>
+      <div id="mallasContainer"></div>
+      <div class="btn-row" style="margin-bottom:14px;">
+        <button type="button" class="btn btn-primary" id="btnAddMallasCard" style="width:100%;">➕ Agregar otra inspección de mallas</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: INSPECCION DE LIMPIEZA EN R1 Y R2 -->
+    <section class="tab-panel" id="panel-r1r2">
+      <div class="info-strip">
+        <span>🌾 <strong>Limpieza en Recepción 1 y 2</strong> — Soporta R1, R2 o ambas con fotos <strong>+</strong> y lámina HD para WhatsApp.</span>
+      </div>
+      <div id="r1r2Container"></div>
+      <div class="btn-grid-2" style="margin-bottom:14px;">
+        <button type="button" class="btn btn-primary" id="btnAddR1Card">➕ Agregar R1</button>
+        <button type="button" class="btn btn-soft" id="btnAddR2Card">➕ Agregar R2</button>
+      </div>
+    </section>
+
+    <!-- TAB 5: ANALISIS CUANTITATIVO DE GLUTEN -->
+    <section class="tab-panel" id="panel-cuantitativo">
+      <div class="info-strip" id="quantLimitsStrip"></div>
+      <div id="quantSections"></div>
+
       <div class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">📦 Muestreo PP y PT</h3>
-            <p class="card-sub">Marca solo las líneas muestreadas; subgrupos vacíos se ocultan.</p>
+            <h3 class="card-title">📝 Mensaje de cierre</h3>
+            <p class="card-sub">Se genera automático según resultados; puedes editarlo si lo necesitas.</p>
           </div>
-          <button type="button" class="btn btn-sm btn-danger-soft" id="btnPpptClear">🧹 Limpiar</button>
+          <button type="button" class="btn btn-sm" id="btnResetQuantClose">Auto</button>
         </div>
-
-        <div class="form-2 stack-xs">
-          <div class="field mb-0">
-            <label for="ppptGreeting">Saludo</label>
-            <select id="ppptGreeting">
-              <option value="auto">Auto (según hora)</option>
-              <option value="Buenos días,">Buenos días</option>
-              <option value="Buenas tardes,">Buenas tardes</option>
-              <option value="Buenas noches,">Buenas noches</option>
-              <option value="none">Sin saludo</option>
-            </select>
-          </div>
-          <div class="field mb-0">
-            <label for="ppptClosing">Nota de cierre</label>
-            <input type="text" id="ppptClosing" />
-          </div>
+        <div class="field mb-0">
+          <input type="text" id="quantClosing" placeholder="Ej: Resultados en control" />
         </div>
       </div>
-
-      <div id="ppptSections"></div>
 
       <div class="card">
         <div class="card-head">
           <h3 class="card-title">💬 Vista previa WhatsApp</h3>
-          <span class="pill-stat" id="ppptCountPill">0 muestras</span>
+          <div class="btn-row" id="quantSummaryPills"></div>
         </div>
-        <div class="preview-box" id="ppptPreview"></div>
+        <div class="preview-box" id="quantPreview"></div>
         <div class="btn-grid-2">
-          <button type="button" class="btn btn-soft" data-copy="ppptPreview">📋 Copiar</button>
-          <button type="button" class="btn btn-wa" data-wa="ppptPreview">💬 Enviar WhatsApp</button>
+          <button type="button" class="btn btn-soft" data-copy="quantPreview">📋 Copiar</button>
+          <button type="button" class="btn btn-wa" data-wa="quantPreview">💬 Enviar WhatsApp</button>
+        </div>
+        <div class="btn-row mt-8" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-sm btn-danger-soft" id="btnClearQuant">🧹 Limpiar valores</button>
         </div>
       </div>
     </section>
 
     <footer class="app-footer">
       <div><strong>Desarrollado por:</strong> David Ortiz · Evelia Colmenarez · Rafael Torres</div>
-      <div>Laboratorio Gluten Free · Planta Chivacoa · <strong>v1.1 — Diciembre 2026</strong></div>
+      <div>Laboratorio Gluten Free · Planta Chivacoa · <strong>v1.2 — Diciembre 2026</strong></div>
       <div style="margin-top:4px;">
         <button type="button" class="link-btn" id="btnCheckUpdate">🔄 Buscar actualización</button>
         <span>·</span>
@@ -1248,11 +1238,11 @@
       <hr class="hr-light" />
 
       <div class="switch-row">
-        <span>Incluir <strong>Fecha, Turno y Analista</strong> en encabezado de Cuantitativo</span>
+        <span>Incluir <strong>Fecha y Turno</strong> en encabezado de Cuantitativo</span>
         <input type="checkbox" id="cfgQuantHeader" />
       </div>
       <div class="switch-row">
-        <span>Estampar <strong>marca de agua</strong> en fotos (Analista + Fecha)</span>
+        <span>Estampar <strong>marca de agua</strong> en fotos (Fecha)</span>
         <input type="checkbox" id="cfgWatermark" />
       </div>
       <div class="switch-row">
@@ -1318,8 +1308,8 @@
   (function () {
     'use strict';
 
-    const APP_VERSION = 'v1.1';
-    const SCHEMA_VERSION = '1.1';
+    const APP_VERSION = 'v1.2';
+    const SCHEMA_VERSION = '1.2';
     const STORAGE_KEY = 'reporte_gluten_gf_state_v1';
 
     // Default lists grounded in exact user WhatsApp messages and screenshots
@@ -1461,10 +1451,9 @@
       const defaultShift = (h >= 6 && h < 18) ? '6-18' : '18-6';
       return {
         schemaVersion: SCHEMA_VERSION,
-        activeTab: 'cuantitativo',
+        activeTab: 'pppt',
         session: {
           shift: defaultShift,
-          analyst: '',
           date: getLocalDateStr()
         },
         settings: {
@@ -1523,12 +1512,11 @@
         };
         delete merged.lineas;
 
-        // Migración automática a v1.1 (conserva turno, analista y borradores)
-        if (merged.schemaVersion !== SCHEMA_VERSION) {
+        // Migración automática (conserva turno, fecha y borradores)
+        if (!merged.schemaVersion || merged.schemaVersion === '1.0') {
           merged.settings.warnLimit = 5;
           merged.settings.failLimit = 10;
           merged.settings.outlierLimit = 10;
-          if (merged.activeTab === 'lineas') merged.activeTab = 'cuantitativo';
           if (merged.quant && Array.isArray(merged.quant.sections)) {
             merged.quant.sections.forEach(s => {
               delete s.batchOpen;
@@ -1555,9 +1543,14 @@
           if (merged.pppt && Array.isArray(merged.pppt.fabrica)) {
             merged.pppt.fabrica = merged.pppt.fabrica.filter(it => !/^planta\b/i.test((it.name || '').trim()));
           }
+        }
+        if (merged.schemaVersion !== SCHEMA_VERSION) {
+          if (merged.session) delete merged.session.analyst;
+          merged.activeTab = 'pppt';
           merged.schemaVersion = SCHEMA_VERSION;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (_) {}
         }
+        if (merged.session) delete merged.session.analyst;
         return merged;
       } catch (_) {
         return base;
@@ -1644,7 +1637,6 @@
     function renderSession() {
       document.getElementById('shift618').classList.toggle('active', state.session.shift === '6-18');
       document.getElementById('shift186').classList.toggle('active', state.session.shift === '18-6');
-      document.getElementById('globalAnalyst').value = state.session.analyst || '';
       document.getElementById('globalDate').value = state.session.date || getLocalDateStr();
     }
     document.getElementById('shift618').addEventListener('click', () => {
@@ -1652,9 +1644,6 @@
     });
     document.getElementById('shift186').addEventListener('click', () => {
       state.session.shift = '18-6'; saveState(); renderSession(); refreshAllPreviews();
-    });
-    document.getElementById('globalAnalyst').addEventListener('input', (e) => {
-      state.session.analyst = e.target.value; saveState(); updateQuantPreview();
     });
     document.getElementById('globalDate').addEventListener('change', (e) => {
       state.session.date = e.target.value || getLocalDateStr(); saveState(); updateQuantPreview();
@@ -1927,7 +1916,6 @@
       if (state.settings.includeQuantHeader) {
         const meta = [`Turno ${state.session.shift}`];
         if (state.session.date) meta.push(formatSpanishDate(state.session.date));
-        if (state.session.analyst.trim()) meta.push(`Analista: ${state.session.analyst.trim()}`);
         header += `\n_${meta.join(' · ')}_`;
       }
 
@@ -2046,7 +2034,7 @@
           </div>
           ${photos.length ? `<div class="photo-grid">${thumbs}</div>` : ''}
           <div class="photo-note">
-            ${photos.length ? `<strong>${photos.length} foto(s) adjunta(s).</strong> ` : ''}Marca de agua: <strong>${state.settings.watermark ? 'Activa' : 'Desactivada'}</strong> (${esc(state.session.analyst.trim() || 'Sin nombre')} · ${esc(formatSpanishDate(state.session.date))}). Las fotos solo permanecen mientras la app esté abierta.
+            ${photos.length ? `<strong>${photos.length} foto(s) adjunta(s).</strong> ` : ''}Marca de agua: <strong>${state.settings.watermark ? 'Activa' : 'Desactivada'}</strong> (${esc(formatSpanishDate(state.session.date))}). Las fotos solo permanecen mientras la app esté abierta.
           </div>
         </div>
       `;
@@ -2709,25 +2697,20 @@
 
         // Bottom gradient scrim for crisp readable watermark (matching screenshot style)
         if (state.settings.watermark) {
-          const wmGrad = ctx.createLinearGradient(0, y + photoH - 170, 0, y + photoH);
+          const wmGrad = ctx.createLinearGradient(0, y + photoH - 120, 0, y + photoH);
           wmGrad.addColorStop(0, 'rgba(0,0,0,0)');
-          wmGrad.addColorStop(1, 'rgba(0,0,0,0.56)');
+          wmGrad.addColorStop(1, 'rgba(0,0,0,0.52)');
           ctx.fillStyle = wmGrad;
-          ctx.fillRect(0, y + photoH - 170, W, 170);
+          ctx.fillRect(0, y + photoH - 120, W, 120);
 
-          const analyst = (state.session.analyst || '').trim();
           const dateEs = formatSpanishDate(state.session.date);
           ctx.save();
           ctx.shadowColor = 'rgba(0,0,0,0.55)';
           ctx.shadowBlur = 6;
           ctx.fillStyle = '#FFFFFF';
-          if (analyst) {
-            ctx.font = `700 30px ${FONT_FAMILY}`;
-            ctx.fillText(analyst, 30, y + photoH - 64);
-          }
           if (dateEs) {
-            ctx.font = `500 28px ${FONT_FAMILY}`;
-            ctx.fillText(dateEs, 30, y + photoH - 28);
+            ctx.font = `600 30px ${FONT_FAMILY}`;
+            ctx.fillText(dateEs, 30, y + photoH - 30);
           }
           ctx.restore();
         }
@@ -3234,7 +3217,7 @@
     });
 
     document.getElementById('btnRestoreDefaults').addEventListener('click', () => {
-      if (!confirm('¿Restaurar las listas por defecto de planta? (Se conservarán turno y analista).')) return;
+      if (!confirm('¿Restaurar las listas por defecto de planta? (Se conservarán turno y fecha).')) return;
       const keepSession = { ...state.session };
       const keepSettings = { ...state.settings };
       state = buildInitialState();
@@ -3270,7 +3253,7 @@
       renderR1R2();
       renderHisopados();
       renderPppt();
-      switchTab(state.activeTab || 'cuantitativo');
+      switchTab(state.activeTab || 'pppt');
     }
 
     // =========================================================================
