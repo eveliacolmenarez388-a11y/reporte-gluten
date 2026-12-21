@@ -448,9 +448,6 @@
       border-bottom: 1px solid #ECF1F7;
     }
     .q-row:last-of-type { border-bottom: none; }
-    .q-row.batch-mode {
-      grid-template-columns: 28px 1fr 94px auto;
-    }
     .q-label-wrap {
       display: flex;
       align-items: center;
@@ -533,28 +530,6 @@
       padding: 4px 8px;
       margin-top: -2px;
     }
-    .batch-bar {
-      display: none;
-      background: var(--blue-50);
-      border: 1px dashed var(--blue-600);
-      border-radius: 10px;
-      padding: 9px;
-      margin-bottom: 8px;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .batch-bar.show { display: flex; }
-    .batch-bar input[type="text"] {
-      width: 108px;
-      height: 36px;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 0 9px;
-      background: #FFFFFF;
-      font-weight: 700;
-    }
-
     /* Form Controls */
     .field { margin-bottom: 10px; }
     .field label {
@@ -1027,7 +1002,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <span class="ver-badge" id="verBadge">v1.0</span>
+        <span class="ver-badge" id="verBadge">v1.1</span>
         <button class="icon-btn" id="btnSettings" aria-label="Configuración" title="Configuración">⚙️</button>
       </div>
     </div>
@@ -1072,7 +1047,6 @@
       <button type="button" class="tab-btn" data-tab="mallas">🔬 Mallas Desg.</button>
       <button type="button" class="tab-btn" data-tab="r1r2">🌾 R1 y R2</button>
       <button type="button" class="tab-btn" data-tab="hisopados">🧪 Hisopados</button>
-      <button type="button" class="tab-btn" data-tab="lineas">⚙️ Líneas</button>
       <button type="button" class="tab-btn" data-tab="pppt">📦 PP y PT</button>
     </div>
   </nav>
@@ -1185,61 +1159,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: MUESTREOS DE LINEAS -->
-    <section class="tab-panel" id="panel-lineas">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">⚙️ Muestreos de Líneas</h3>
-            <p class="card-sub">Al marcar una línea se toma la hora actual si está vacía.</p>
-          </div>
-          <button type="button" class="btn btn-sm btn-danger-soft" id="btnLineasClear">🧹 Limpiar</button>
-        </div>
-
-        <div class="form-2 stack-xs">
-          <div class="field">
-            <label for="lineasGreeting">Saludo</label>
-            <select id="lineasGreeting">
-              <option value="auto">Auto (según hora)</option>
-              <option value="Buenos días,">Buenos días</option>
-              <option value="Buenas tardes,">Buenas tardes</option>
-              <option value="Buenas noches,">Buenas noches</option>
-              <option value="none">Sin saludo</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="lineasClosing">Nota de cierre</label>
-            <input type="text" id="lineasClosing" />
-          </div>
-        </div>
-
-        <div id="lineasRows"></div>
-
-        <div class="add-inline">
-          <input type="text" id="lineasAddInput" placeholder="Ej: Laminación 6 / Silo 4..." />
-          <button type="button" class="btn btn-sm btn-primary" id="btnLineasAdd">+ Línea</button>
-        </div>
-
-        <div class="field mt-8 mb-0">
-          <label for="lineasObs">Observación (opcional)</label>
-          <input type="text" id="lineasObs" placeholder="Se omite si está vacío" />
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h3 class="card-title">💬 Vista previa WhatsApp</h3>
-          <span class="pill-stat" id="lineasCountPill">0 líneas</span>
-        </div>
-        <div class="preview-box" id="lineasPreview"></div>
-        <div class="btn-grid-2">
-          <button type="button" class="btn btn-soft" data-copy="lineasPreview">📋 Copiar</button>
-          <button type="button" class="btn btn-wa" data-wa="lineasPreview">💬 Enviar WhatsApp</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 6: MUESTREOS DE PP Y PT -->
+    <!-- TAB 5: MUESTREOS DE PP Y PT -->
     <section class="tab-panel" id="panel-pppt">
       <div class="card">
         <div class="card-head">
@@ -1247,10 +1167,7 @@
             <h3 class="card-title">📦 Muestreo PP y PT</h3>
             <p class="card-sub">Marca solo las líneas muestreadas; subgrupos vacíos se ocultan.</p>
           </div>
-          <div class="btn-row">
-            <button type="button" class="btn btn-sm btn-soft" id="btnImportFromLineas">⇄ Traer de Líneas</button>
-            <button type="button" class="btn btn-sm btn-danger-soft" id="btnPpptClear">🧹 Limpiar</button>
-          </div>
+          <button type="button" class="btn btn-sm btn-danger-soft" id="btnPpptClear">🧹 Limpiar</button>
         </div>
 
         <div class="form-2 stack-xs">
@@ -1287,8 +1204,8 @@
     </section>
 
     <footer class="app-footer">
-      <div><strong>Desarrollado por:</strong> David Ortiz · Evelia Colmenares · Rafael Torres</div>
-      <div>Laboratorio Gluten Free · Planta Chivacoa · <strong>v1.0 — Diciembre 2026</strong></div>
+      <div><strong>Desarrollado por:</strong> David Ortiz · Evelia Colmenarez · Rafael Torres</div>
+      <div>Laboratorio Gluten Free · Planta Chivacoa · <strong>v1.1 — Diciembre 2026</strong></div>
       <div style="margin-top:4px;">
         <button type="button" class="link-btn" id="btnCheckUpdate">🔄 Buscar actualización</button>
         <span>·</span>
@@ -1323,7 +1240,7 @@
         </div>
         <div class="field mb-0">
           <label for="cfgOutlier">Aviso de valor atípico (&gt; ppm)</label>
-          <input type="number" step="1" min="1" id="cfgOutlier" />
+          <input type="number" step="0.1" min="0.1" id="cfgOutlier" />
           <div class="muted-sm" style="margin-top:3px;">Alerta si un dato luce fuera de rango (ej. error de decimal).</div>
         </div>
       </div>
@@ -1401,7 +1318,8 @@
   (function () {
     'use strict';
 
-    const APP_VERSION = 'v1.0';
+    const APP_VERSION = 'v1.1';
+    const SCHEMA_VERSION = '1.1';
     const STORAGE_KEY = 'reporte_gluten_gf_state_v1';
 
     // Default lists grounded in exact user WhatsApp messages and screenshots
@@ -1439,19 +1357,11 @@
           'Bin 10 de premojo L5'
         ]
       },
-      lineas: [
-        'Planta 2', 'Desgerminación 2',
-        'Planta 3', 'Desgerminación 3',
-        'Planta 4', 'Desgerminación 4',
-        'Laminación 1', 'Laminación 2', 'Laminación 3', 'Laminación 4', 'Laminación 5',
-        'Molienda 1', 'Molienda 2', 'Molienda 3'
-      ],
       pppt: {
         rov: ['ROV 1', 'ROV 2'],
         sig: ['SIG 6', 'SIG 7', 'SIG 8', 'SIG 9', 'SIG 10', 'SIG 11'],
         fabrica: [
-          'Planta 4', 'Desgerminación',
-          'Planta 3', 'Desgerminación 3',
+          'Desgerminación', 'Desgerminación 3',
           'Laminación 1', 'Laminación 4', 'Laminación 5',
           'Molienda 1', 'Molienda 2', 'Molienda 3'
         ]
@@ -1514,7 +1424,7 @@
         id: uid('ml'),
         linea: 'L2',
         lineaCustom: '',
-        malla: '3 mm',
+        malla: '3,5 mm',
         mallaCustom: '',
         subtitleCustom: '',
         showTime: false,
@@ -1550,6 +1460,7 @@
       const h = new Date().getHours();
       const defaultShift = (h >= 6 && h < 18) ? '6-18' : '18-6';
       return {
+        schemaVersion: SCHEMA_VERSION,
         activeTab: 'cuantitativo',
         session: {
           shift: defaultShift,
@@ -1557,9 +1468,9 @@
           date: getLocalDateStr()
         },
         settings: {
-          warnLimit: 10,
-          failLimit: 20,
-          outlierLimit: 50,
+          warnLimit: 5,
+          failLimit: 10,
+          outlierLimit: 10,
           includeQuantHeader: false,
           watermark: true,
           cardBrand: true
@@ -1568,8 +1479,7 @@
           sections: DEFAULTS.quantSections.map(s => ({
             id: s.id,
             title: s.title,
-            batchOpen: false,
-            items: s.items.map(name => ({ id: uid('q'), name, val: '', st: 'auto', sel: false }))
+            items: s.items.map(name => ({ id: uid('q'), name, val: '', st: 'auto' }))
           })),
           closingOverride: ''
         },
@@ -1582,12 +1492,6 @@
           personal: DEFAULTS.swabs.personal.map(name => ({ id: uid('sp'), name, qty: 1, st: 'skip' })),
           equipos: DEFAULTS.swabs.equipos.map(name => ({ id: uid('se'), name, st: 'skip' })),
           ambiental: DEFAULTS.swabs.ambiental.map(name => ({ id: uid('sa'), name, st: 'skip' }))
-        },
-        lineas: {
-          greeting: 'auto',
-          closing: 'En proceso de preparación de muestras para el análisis',
-          obs: '',
-          items: DEFAULTS.lineas.map(name => ({ id: uid('ln'), name, checked: false, time: '', st: 'ok' }))
         },
         pppt: {
           greeting: 'auto',
@@ -1606,7 +1510,7 @@
         if (!raw) return base;
         const saved = JSON.parse(raw);
         if (!saved || typeof saved !== 'object') return base;
-        return {
+        const merged = {
           ...base,
           ...saved,
           session: { ...base.session, ...(saved.session || {}), date: (saved.session && saved.session.date) || getLocalDateStr() },
@@ -1615,9 +1519,46 @@
           mallas: Array.isArray(saved.mallas) && saved.mallas.length ? saved.mallas : base.mallas,
           r1r2: Array.isArray(saved.r1r2) && saved.r1r2.length ? saved.r1r2 : base.r1r2,
           hisopados: saved.hisopados && saved.hisopados.personal ? { ...base.hisopados, ...saved.hisopados } : base.hisopados,
-          lineas: saved.lineas && Array.isArray(saved.lineas.items) ? { ...base.lineas, ...saved.lineas } : base.lineas,
           pppt: saved.pppt && Array.isArray(saved.pppt.rov) ? { ...base.pppt, ...saved.pppt } : base.pppt
         };
+        delete merged.lineas;
+
+        // Migración automática a v1.1 (conserva turno, analista y borradores)
+        if (merged.schemaVersion !== SCHEMA_VERSION) {
+          merged.settings.warnLimit = 5;
+          merged.settings.failLimit = 10;
+          merged.settings.outlierLimit = 10;
+          if (merged.activeTab === 'lineas') merged.activeTab = 'cuantitativo';
+          if (merged.quant && Array.isArray(merged.quant.sections)) {
+            merged.quant.sections.forEach(s => {
+              delete s.batchOpen;
+              if (Array.isArray(s.items)) s.items.forEach(it => { delete it.sel; });
+            });
+          }
+          const validMallaLineas = ['L2', 'L3', 'Otra'];
+          const validMallaSizes = ['3,5 mm', '5 mm', '6,3 mm', 'Otra'];
+          merged.mallas.forEach(m => {
+            if (!validMallaLineas.includes(m.linea)) m.linea = 'L2';
+            if (!validMallaSizes.includes(m.malla)) m.malla = '3,5 mm';
+          });
+          const oldR1R2Presets = [
+            'Limpieza de mallas 6 mm',
+            'Limpieza de mallas 3 mm',
+            'Limpieza de zaranda',
+            'Limpieza de tolva'
+          ];
+          merged.r1r2.forEach(r => {
+            if (oldR1R2Presets.includes((r.detail || '').trim())) {
+              r.detail = 'Limpieza de mallas 9 mm';
+            }
+          });
+          if (merged.pppt && Array.isArray(merged.pppt.fabrica)) {
+            merged.pppt.fabrica = merged.pppt.fabrica.filter(it => !/^planta\b/i.test((it.name || '').trim()));
+          }
+          merged.schemaVersion = SCHEMA_VERSION;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (_) {}
+        }
+        return merged;
       } catch (_) {
         return base;
       }
@@ -1777,7 +1718,7 @@
     function renderQuantLimitsStrip() {
       const s = state.settings;
       document.getElementById('quantLimitsStrip').innerHTML = `
-        <span><strong>Límites referenciales:</strong> ✅ &lt; ${Number(s.warnLimit).toFixed(1)} · ⚠️ ≥ ${Number(s.warnLimit).toFixed(1)} · ❌ ≥ ${Number(s.failLimit).toFixed(1)} ppm</span>
+        <span><strong>Límites:</strong> ✅ &lt; ${Number(s.warnLimit).toFixed(1)} · ⚠️ ≥ ${Number(s.warnLimit).toFixed(1)} · ❌ ≥ ${Number(s.failLimit).toFixed(1)} · Atípico &gt; ${Number(s.outlierLimit).toFixed(1)} ppm</span>
         <button type="button" class="link-btn" id="btnOpenLimits">Editar</button>
       `;
       document.getElementById('btnOpenLimits').addEventListener('click', openSettings);
@@ -1795,15 +1736,6 @@
         let html = `
           <div class="card-head">
             <h3 class="card-title"><span class="section-tag">${esc(sec.title)}</span></h3>
-            <button type="button" class="btn btn-sm btn-soft" data-qbatch-toggle="${sIdx}">
-              ${sec.batchOpen ? 'Cerrar lote' : '⚡ Llenar lote'}
-            </button>
-          </div>
-          <div class="batch-bar ${sec.batchOpen ? 'show' : ''}" id="qbatch-${sIdx}">
-            <input type="text" inputmode="decimal" id="qbatchval-${sIdx}" placeholder="Ej: 2.87" />
-            <button type="button" class="btn btn-sm btn-primary" data-qbatch-apply="sel" data-sidx="${sIdx}">Seleccionados</button>
-            <button type="button" class="btn btn-sm" data-qbatch-apply="empty" data-sidx="${sIdx}">Solo vacíos</button>
-            <button type="button" class="btn btn-sm" data-qbatch-apply="all" data-sidx="${sIdx}">Todos</button>
           </div>
         `;
 
@@ -1819,8 +1751,7 @@
             : statusEmoji(it.st);
 
           html += `
-            <div class="q-row ${sec.batchOpen ? 'batch-mode' : ''}" data-qrow="${sIdx}-${iIdx}">
-              ${sec.batchOpen ? `<input type="checkbox" data-qsel="${sIdx}-${iIdx}" ${it.sel ? 'checked' : ''} style="width:20px;height:20px;accent-color:#0046A8;" />` : ''}
+            <div class="q-row" data-qrow="${sIdx}-${iIdx}">
               <div class="q-label-wrap">
                 <span class="q-label">${esc(it.name)}</span>
                 <button type="button" class="del-mini" title="Eliminar punto" data-qdel="${sIdx}-${iIdx}">×</button>
@@ -1831,8 +1762,7 @@
                 <span class="unit">ppm</span>
               </div>
               <button type="button" class="status-cycle ${stCls}" data-qst="${sIdx}-${iIdx}" title="Cambiar estado (Auto / ✅ / ⚠️ / ❌)">${stText}</button>
-              ${isOutlier ? `<div class="outlier-msg">⚠️ Valor atípico (&gt; ${esc(state.settings.outlierLimit)} ppm). Verifica el punto decimal.</div>` : ''}
-              ${isBad ? `<div class="outlier-msg" style="color:#C53030;background:#FDECEC;">❌ Número inválido. Usa formato como 1.07</div>` : ''}
+              <div class="outlier-msg" data-qalert="${sIdx}-${iIdx}" style="${(isOutlier || isBad) ? '' : 'display:none;'}${isBad ? 'color:#C53030;background:#FDECEC;' : ''}">${isBad ? '❌ Número inválido. Usa formato como 1.07' : (isOutlier ? `⚠️ Valor atípico (&gt; ${esc(state.settings.outlierLimit)} ppm). Verifica el punto decimal.` : '')}</div>
             </div>
           `;
         });
@@ -1849,48 +1779,6 @@
       });
 
       // Attach events
-      wrap.querySelectorAll('[data-qbatch-toggle]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sIdx = Number(btn.getAttribute('data-qbatch-toggle'));
-          state.quant.sections[sIdx].batchOpen = !state.quant.sections[sIdx].batchOpen;
-          saveState();
-          renderQuant();
-        });
-      });
-
-      wrap.querySelectorAll('[data-qbatch-apply]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sIdx = Number(btn.getAttribute('data-sidx'));
-          const mode = btn.getAttribute('data-qbatch-apply');
-          const raw = document.getElementById('qbatchval-' + sIdx).value.trim();
-          const n = parseNum(raw);
-          if (n === null || Number.isNaN(n)) {
-            showToast('Escribe un número válido para aplicar en lote.');
-            return;
-          }
-          const formatted = n.toFixed(2);
-          let count = 0;
-          state.quant.sections[sIdx].items.forEach(it => {
-            if (mode === 'all' || (mode === 'empty' && !String(it.val).trim()) || (mode === 'sel' && it.sel)) {
-              it.val = formatted;
-              count++;
-            }
-          });
-          saveState();
-          renderQuant();
-          updateQuantPreview();
-          showToast(count ? `✅ Valor ${formatted} ppm aplicado a ${count} punto(s)` : 'No hay puntos que coincidan con la selección.');
-        });
-      });
-
-      wrap.querySelectorAll('[data-qsel]').forEach(chk => {
-        chk.addEventListener('change', () => {
-          const [s, i] = chk.getAttribute('data-qsel').split('-').map(Number);
-          state.quant.sections[s].items[i].sel = chk.checked;
-          saveState();
-        });
-      });
-
       wrap.querySelectorAll('[data-qval]').forEach(inp => {
         inp.addEventListener('input', () => {
           const [s, i] = inp.getAttribute('data-qval').split('-').map(Number);
@@ -1941,7 +1829,7 @@
           const inp = document.getElementById('qadd-' + s);
           const name = inp.value.trim();
           if (!name) return;
-          state.quant.sections[s].items.push({ id: uid('q'), name, val: '', st: 'auto', sel: false });
+          state.quant.sections[s].items.push({ id: uid('q'), name, val: '', st: 'auto' });
           saveState();
           renderQuant();
           updateQuantPreview();
@@ -1963,13 +1851,31 @@
       if (effSt === 'err' || isBad) inp.classList.add('is-err');
       else if (effSt === 'warn' || isOutlier) inp.classList.add('is-warn');
 
-      const stBtn = inp.closest('.q-row').querySelector('[data-qst]');
+      const row = inp.closest('.q-row');
+      const stBtn = row.querySelector('[data-qst]');
       if (stBtn) {
         stBtn.classList.remove('st-ok', 'st-warn', 'st-err');
         if (effSt !== 'empty') stBtn.classList.add('st-' + effSt);
         stBtn.textContent = it.st === 'auto'
           ? (effSt === 'empty' ? 'Auto' : statusEmoji(effSt) + ' A')
           : statusEmoji(it.st);
+      }
+      const alertEl = row.querySelector('[data-qalert]');
+      if (alertEl) {
+        if (isBad) {
+          alertEl.style.display = '';
+          alertEl.style.color = '#C53030';
+          alertEl.style.background = '#FDECEC';
+          alertEl.textContent = '❌ Número inválido. Usa formato como 1.07';
+        } else if (isOutlier) {
+          alertEl.style.display = '';
+          alertEl.style.color = '';
+          alertEl.style.background = '';
+          alertEl.textContent = `⚠️ Valor atípico (> ${state.settings.outlierLimit} ppm). Verifica el punto decimal.`;
+        } else {
+          alertEl.style.display = 'none';
+          alertEl.textContent = '';
+        }
       }
     }
 
@@ -2041,7 +1947,7 @@
     });
     document.getElementById('btnClearQuant').addEventListener('click', () => {
       if (!confirm('¿Limpiar todos los valores en ppm de Cuantitativo? (Se mantienen los puntos de cada área).')) return;
-      state.quant.sections.forEach(s => s.items.forEach(it => { it.val = ''; it.st = 'auto'; it.sel = false; }));
+      state.quant.sections.forEach(s => s.items.forEach(it => { it.val = ''; it.st = 'auto'; }));
       state.quant.closingOverride = '';
       saveState(); renderQuant();
       showToast('Valores de Cuantitativo limpiados.');
@@ -2214,8 +2120,8 @@
       state.mallas.forEach((entry, idx) => {
         const card = document.createElement('div');
         card.className = 'card';
-        const lineas = ['L1', 'L2', 'L3', 'L4', 'L5', 'Otra'];
-        const mallas = ['2 mm', '3 mm', '4 mm', '6 mm', 'Otra'];
+        const lineas = ['L2', 'L3', 'Otra'];
+        const mallas = ['3,5 mm', '5 mm', '6,3 mm', 'Otra'];
         const txt = buildMallaText(entry);
 
         card.innerHTML = `
@@ -2237,7 +2143,7 @@
             <div class="chip-row">
               ${mallas.map(m => `<button type="button" class="chip ${entry.malla === m ? 'active' : ''}" data-ml-malla="${idx}:${m}">${m}</button>`).join('')}
             </div>
-            ${entry.malla === 'Otra' ? `<input type="text" class="mt-8" placeholder="Ej: 1.5 mm / Zaranda" value="${esc(entry.mallaCustom)}" data-ml-mcustom="${idx}" />` : ''}
+            ${entry.malla === 'Otra' ? `<input type="text" class="mt-8" placeholder="Ej: 4 mm / Otra medida" value="${esc(entry.mallaCustom)}" data-ml-mcustom="${idx}" />` : ''}
           </div>
 
           <div class="field">
@@ -2419,7 +2325,12 @@
         const card = document.createElement('div');
         card.className = 'card';
         const maices = ['Maíz Blanco', 'Maíz Amarillo', 'Otro'];
-        const quickDetails = ['Limpieza de mallas 9 mm', 'Limpieza de mallas 6 mm', 'Limpieza de mallas 3 mm', 'Limpieza de zaranda', 'Limpieza de tolva'];
+        const quickDetails = [
+          { label: 'Malla 5 mm', value: 'Limpieza de mallas 5 mm' },
+          { label: 'Malla 6,3 mm', value: 'Limpieza de mallas 6,3 mm' },
+          { label: 'Malla 8 mm', value: 'Limpieza de mallas 8 mm' },
+          { label: 'Malla 9 mm', value: 'Limpieza de mallas 9 mm' }
+        ];
         const txt = buildR1R2Text(entry);
 
         card.innerHTML = `
@@ -2457,7 +2368,7 @@
             <label>Detalle de limpieza (se antepone "${esc(entry.rec)}.")</label>
             <input type="text" value="${esc(entry.detail)}" data-rr-detail="${idx}" placeholder="Limpieza de mallas 9 mm" />
             <div class="chip-row mt-8">
-              ${quickDetails.map(q => `<button type="button" class="chip" style="min-height:29px;font-size:11.5px;padding:0 9px;" data-rr-qdet="${idx}:${esc(q)}">${esc(q.replace('Limpieza de ', ''))}</button>`).join('')}
+              ${quickDetails.map(q => `<button type="button" class="chip ${entry.detail.trim() === q.value ? 'active' : ''}" style="min-height:30px;font-size:12px;padding:0 10px;" data-rr-qdet="${idx}:${esc(q.value)}">${esc(q.label)}</button>`).join('')}
             </div>
           </div>
 
@@ -3134,7 +3045,7 @@
     });
 
     // =========================================================================
-    // TAB 5: MUESTREOS DE LINEAS
+    // HELPERS COMPARTIDOS PARA MUESTREOS
     // =========================================================================
     function resolveGreeting(mode) {
       if (mode === 'none') return '';
@@ -3147,110 +3058,8 @@
       return order[(order.indexOf(cur) + 1) % order.length];
     }
 
-    function renderLineas() {
-      document.getElementById('lineasGreeting').value = state.lineas.greeting || 'auto';
-      document.getElementById('lineasClosing').value = state.lineas.closing || '';
-      document.getElementById('lineasObs').value = state.lineas.obs || '';
-
-      const wrap = document.getElementById('lineasRows');
-      wrap.innerHTML = '';
-
-      state.lineas.items.forEach((it, idx) => {
-        const row = document.createElement('div');
-        row.className = `samp-row ${it.checked ? '' : 'unchecked'}`;
-        row.innerHTML = `
-          <input type="checkbox" ${it.checked ? 'checked' : ''} data-ln-chk="${idx}" />
-          <div class="samp-name">
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(it.name)}</span>
-            <button type="button" class="del-mini" data-ln-del="${idx}" title="Eliminar">×</button>
-          </div>
-          <input type="time" value="${esc(it.time)}" data-ln-time="${idx}" ${it.checked ? '' : 'disabled'} />
-          <button type="button" class="now-btn" data-ln-now="${idx}" title="Hora actual">🕐</button>
-          <button type="button" class="samp-st" data-ln-st="${idx}" title="Estado">${statusEmoji(it.st)}</button>
-        `;
-        wrap.appendChild(row);
-      });
-
-      wrap.querySelectorAll('[data-ln-chk]').forEach(chk => chk.addEventListener('change', () => {
-        const i = Number(chk.getAttribute('data-ln-chk'));
-        const it = state.lineas.items[i];
-        it.checked = chk.checked;
-        if (it.checked && !it.time) it.time = getNowTimeStr();
-        saveState(); renderLineas();
-      }));
-      wrap.querySelectorAll('[data-ln-time]').forEach(inp => inp.addEventListener('change', () => {
-        const i = Number(inp.getAttribute('data-ln-time'));
-        state.lineas.items[i].time = inp.value; saveState(); updateLineasPreview();
-      }));
-      wrap.querySelectorAll('[data-ln-now]').forEach(btn => btn.addEventListener('click', () => {
-        const i = Number(btn.getAttribute('data-ln-now'));
-        state.lineas.items[i].checked = true;
-        state.lineas.items[i].time = getNowTimeStr();
-        saveState(); renderLineas();
-      }));
-      wrap.querySelectorAll('[data-ln-st]').forEach(btn => btn.addEventListener('click', () => {
-        const i = Number(btn.getAttribute('data-ln-st'));
-        state.lineas.items[i].st = cycleSampleStatus(state.lineas.items[i].st);
-        saveState(); renderLineas();
-      }));
-      wrap.querySelectorAll('[data-ln-del]').forEach(btn => btn.addEventListener('click', () => {
-        const i = Number(btn.getAttribute('data-ln-del'));
-        if (!confirm(`¿Eliminar "${state.lineas.items[i].name}"?`)) return;
-        state.lineas.items.splice(i, 1); saveState(); renderLineas();
-      }));
-
-      updateLineasPreview();
-    }
-
-    function updateLineasPreview() {
-      const checked = state.lineas.items.filter(it => it.checked);
-      document.getElementById('lineasCountPill').textContent = `${checked.length} línea(s)`;
-      const box = document.getElementById('lineasPreview');
-      if (!checked.length) {
-        box.textContent = 'Marca las líneas muestreadas para generar el mensaje de WhatsApp.';
-        box.classList.add('empty');
-        box.dataset.raw = '';
-        return;
-      }
-      const greet = resolveGreeting(state.lineas.greeting);
-      const lines = checked.map(it => `- ${it.name} ${statusEmoji(it.st)}${it.time ? ` Hora ${it.time}` : ''}`);
-      let raw = `> *LABORATORIO GLUTEN FREE*\n> Muestreo de Líneas\n\n`;
-      if (greet) raw += `${greet}\n\n`;
-      raw += `_Se realiza muestreo de las siguientes líneas GF:_\n\n${lines.join('\n')}`;
-      if (state.lineas.obs.trim()) raw += `\n\n_Observación: ${state.lineas.obs.trim()}_`;
-      if (state.lineas.closing.trim()) raw += `\n\n_${state.lineas.closing.trim()}_`;
-      box.textContent = raw;
-      box.classList.remove('empty');
-      box.dataset.raw = raw;
-    }
-
-    document.getElementById('lineasGreeting').addEventListener('change', (e) => {
-      state.lineas.greeting = e.target.value; saveState(); updateLineasPreview();
-    });
-    document.getElementById('lineasClosing').addEventListener('input', (e) => {
-      state.lineas.closing = e.target.value; saveState(); updateLineasPreview();
-    });
-    document.getElementById('lineasObs').addEventListener('input', (e) => {
-      state.lineas.obs = e.target.value; saveState(); updateLineasPreview();
-    });
-    document.getElementById('btnLineasAdd').addEventListener('click', () => {
-      const inp = document.getElementById('lineasAddInput');
-      const name = inp.value.trim();
-      if (!name) return;
-      state.lineas.items.push({ id: uid('ln'), name, checked: true, time: getNowTimeStr(), st: 'ok' });
-      inp.value = ''; saveState(); renderLineas();
-      showToast(`Línea "${name}" agregada`);
-    });
-    document.getElementById('btnLineasClear').addEventListener('click', () => {
-      if (!confirm('¿Desmarcar todas las líneas y limpiar horas?')) return;
-      state.lineas.items.forEach(it => { it.checked = false; it.time = ''; it.st = 'ok'; });
-      state.lineas.obs = '';
-      saveState(); renderLineas();
-      showToast('Muestreo de Líneas limpiado.');
-    });
-
     // =========================================================================
-    // TAB 6: MUESTREOS DE PP Y PT
+    // TAB 5: MUESTREOS DE PP Y PT
     // =========================================================================
     function renderPppt() {
       document.getElementById('ppptGreeting').value = state.pppt.greeting || 'auto';
@@ -3259,7 +3068,7 @@
       const groups = [
         { key: 'rov', tag: 'EMPAQUE · Máquinas Rovemas', addPh: 'Ej: ROV 3' },
         { key: 'sig', tag: 'EMPAQUE · Máquinas SIG', addPh: 'Ej: SIG 12' },
-        { key: 'fabrica', tag: 'FÁBRICA', addPh: 'Ej: Laminación 2 / Planta 2' }
+        { key: 'fabrica', tag: 'FÁBRICA', addPh: 'Ej: Laminación 2 / Desgerminación 4' }
       ];
 
       const wrap = document.getElementById('ppptSections');
@@ -3389,34 +3198,6 @@
       showToast('Muestreo PP y PT limpiado.');
     });
 
-    document.getElementById('btnImportFromLineas').addEventListener('click', () => {
-      const checked = state.lineas.items.filter(it => it.checked);
-      if (!checked.length) {
-        showToast('Primero marca al menos una línea en la pestaña Líneas.');
-        return;
-      }
-      let imported = 0;
-      const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-      checked.forEach(src => {
-        const sn = norm(src.name);
-        let target = state.pppt.fabrica.find(f => {
-          const fn = norm(f.name);
-          return fn === sn || (fn === 'desgerminacion' && sn === 'desgerminacion 4');
-        });
-        if (target) {
-          target.checked = true;
-          target.time = src.time;
-          target.st = src.st;
-          imported++;
-        } else {
-          state.pppt.fabrica.push({ id: uid('pf'), name: src.name, checked: true, time: src.time, st: src.st });
-          imported++;
-        }
-      });
-      saveState(); renderPppt();
-      showToast(`⇄ ${imported} línea(s) importada(s) a Fábrica`);
-    });
-
     // =========================================================================
     // SETTINGS & MAINTENANCE
     // =========================================================================
@@ -3440,7 +3221,7 @@
       }
       state.settings.warnLimit = w;
       state.settings.failLimit = f;
-      state.settings.outlierLimit = Number.isFinite(o) && o > 0 ? o : 50;
+      state.settings.outlierLimit = Number.isFinite(o) && o > 0 ? o : 10;
       state.settings.includeQuantHeader = document.getElementById('cfgQuantHeader').checked;
       state.settings.watermark = document.getElementById('cfgWatermark').checked;
       state.settings.cardBrand = document.getElementById('cfgCardBrand').checked;
@@ -3478,7 +3259,6 @@
     function refreshAllPreviews() {
       updateQuantPreview();
       updateSwabPreview();
-      updateLineasPreview();
       updatePpptPreview();
     }
 
@@ -3489,7 +3269,6 @@
       renderMallas();
       renderR1R2();
       renderHisopados();
-      renderLineas();
       renderPppt();
       switchTab(state.activeTab || 'cuantitativo');
     }
@@ -3520,10 +3299,20 @@
     let swReg = null;
     let refreshing = false;
     if ('serviceWorker' in navigator) {
+      const hadController = !!navigator.serviceWorker.controller;
+
+      const triggerUpdateCheck = () => {
+        if (swReg) swReg.update().catch(() => {});
+      };
+
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' })
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
           .then(reg => {
             swReg = reg;
+            if (reg.waiting && hadController) {
+              showToast('✨ Aplicando nueva versión...', 1800);
+              reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+            }
             reg.addEventListener('updatefound', () => {
               const nw = reg.installing;
               if (!nw) return;
@@ -3534,22 +3323,31 @@
                 }
               });
             });
-            setInterval(() => { reg.update().catch(() => {}); }, 30 * 60 * 1000);
+            // Comprobar inmediatamente al abrir y luego cada 5 minutos si hay internet
+            triggerUpdateCheck();
+            setInterval(triggerUpdateCheck, 5 * 60 * 1000);
           })
           .catch(() => {});
       });
 
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (refreshing) return;
+        if (!hadController || refreshing) return;
         refreshing = true;
         window.location.reload();
       });
 
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && swReg) {
-          swReg.update().catch(() => {});
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        if (event.data && event.data.type === 'SW_UPDATED' && hadController && !refreshing) {
+          refreshing = true;
+          window.location.reload();
         }
       });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') triggerUpdateCheck();
+      });
+      window.addEventListener('focus', triggerUpdateCheck);
+      window.addEventListener('online', triggerUpdateCheck);
     }
 
     document.getElementById('btnCheckUpdate').addEventListener('click', () => {
@@ -3559,8 +3357,15 @@
       }
       showToast('Buscando actualización...', 1500);
       swReg.update().then(() => {
+        if (swReg.waiting) {
+          showToast('✨ Actualizando a nueva versión...', 1800);
+          swReg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          return;
+        }
         setTimeout(() => {
-          if (!refreshing) showToast('✅ Ya tienes la versión más reciente (' + APP_VERSION + ')');
+          if (!refreshing && !swReg.installing) {
+            showToast('✅ Ya tienes la versión más reciente (' + APP_VERSION + ')');
+          }
         }, 1200);
       }).catch(() => showToast('Sin conexión para comprobar actualizaciones.'));
     });
