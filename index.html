@@ -1098,7 +1098,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <span class="ver-badge" id="verBadge">v1.4</span>
+        <span class="ver-badge" id="verBadge">v1.5</span>
         <button class="icon-btn" id="btnSettings" aria-label="Configuración" title="Configuración">⚙️</button>
       </div>
     </div>
@@ -1306,7 +1306,7 @@
 
     <footer class="app-footer">
       <div><strong>Desarrollado por:</strong> David Ortiz · Evelia Colmenarez · Rafael Torres</div>
-      <div>Laboratorio Gluten Free · Planta Chivacoa · <strong>v1.4 — Diciembre 2026</strong></div>
+      <div>Laboratorio Gluten Free · Planta Chivacoa · <strong>v1.5 — Diciembre 2026</strong></div>
       <div style="margin-top:4px;">
         <button type="button" class="link-btn" id="btnCheckUpdate">🔄 Buscar actualización</button>
         <span>·</span>
@@ -1436,8 +1436,8 @@
   (function () {
     'use strict';
 
-    const APP_VERSION = 'v1.4';
-    const SCHEMA_VERSION = '1.4';
+    const APP_VERSION = 'v1.5';
+    const SCHEMA_VERSION = '1.5';
     const STORAGE_KEY = 'reporte_gluten_gf_state_v1';
     const LOGO_STORAGE_KEY = 'reporte_gluten_gf_logo_v1';
 
@@ -1473,7 +1473,11 @@
           'Bin 7 de premojo L5',
           'Bin 8 de premojo L5',
           'Bin 9 de premojo L5',
-          'Bin 10 de premojo L5'
+          'Bin 10 de premojo L5',
+          'Enfriadora 57',
+          'Enfriadora 56',
+          'Enfriadora 53',
+          'Enfriadora 21'
         ]
       },
       pppt: {
@@ -1672,53 +1676,74 @@
           });
         }
         if (merged.schemaVersion !== SCHEMA_VERSION) {
-          if (merged.session) delete merged.session.analyst;
-          if (!merged.schemaVersion || merged.schemaVersion === '1.0' || merged.schemaVersion === '1.1') {
-            merged.activeTab = 'pppt';
-          }
-          // Migración v1.4: asegurar y ordenar FÁBRICA (Planta 3, Desgerminación 3, Planta 4, Desgerminación 4, ...)
-          const normFab = (s) => String(s || '')
+          const prevVer = String(merged.schemaVersion || '1.0');
+          const normLabel = (s) => String(s || '')
             .toLowerCase()
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '')
             .replace(/\s+/g, ' ')
             .trim();
-          const currentFab = (merged.pppt && Array.isArray(merged.pppt.fabrica)) ? merged.pppt.fabrica : [];
-          const byKey = new Map();
-          currentFab.forEach((it) => {
-            if (!it || typeof it !== 'object') return;
-            const k = normFab(it.name);
-            if (!k) return;
-            if (!byKey.has(k)) byKey.set(k, { ...it });
-          });
-          // Compatibilidad con registros viejos "Desgerminación" sin número -> pasan a "Desgerminación 4"
-          if (byKey.has('desgerminacion') && !byKey.has('desgerminacion 4')) {
-            const oldDesg = byKey.get('desgerminacion');
-            oldDesg.name = 'Desgerminación 4';
-            byKey.set('desgerminacion 4', oldDesg);
-          }
-          byKey.delete('desgerminacion');
 
-          const usedKeys = new Set();
-          const nextFab = DEFAULTS.pppt.fabrica.map((label) => {
-            const k = normFab(label);
-            usedKeys.add(k);
-            if (byKey.has(k)) {
-              const existing = byKey.get(k);
-              return { ...existing, name: label };
+          if (merged.session) delete merged.session.analyst;
+          if (prevVer === '1.0' || prevVer === '1.1') {
+            merged.activeTab = 'pppt';
+          }
+
+          // Migración v1.4: asegurar y ordenar FÁBRICA solo si viene de < 1.4
+          if (prevVer !== '1.4') {
+            const currentFab = (merged.pppt && Array.isArray(merged.pppt.fabrica)) ? merged.pppt.fabrica : [];
+            const byKey = new Map();
+            currentFab.forEach((it) => {
+              if (!it || typeof it !== 'object') return;
+              const k = normLabel(it.name);
+              if (!k) return;
+              if (!byKey.has(k)) byKey.set(k, { ...it });
+            });
+            // Compatibilidad con registros viejos "Desgerminación" sin número -> pasan a "Desgerminación 4"
+            if (byKey.has('desgerminacion') && !byKey.has('desgerminacion 4')) {
+              const oldDesg = byKey.get('desgerminacion');
+              oldDesg.name = 'Desgerminación 4';
+              byKey.set('desgerminacion 4', oldDesg);
             }
-            return { id: uid('pf'), name: label, checked: false, time: '', st: 'ok' };
-          });
-          // Conservar cualquier otro punto personalizado que el usuario haya agregado manualmente
-          currentFab.forEach((it) => {
-            if (!it || typeof it !== 'object') return;
-            const k = normFab(it.name);
-            if (!k || k === 'desgerminacion' || usedKeys.has(k)) return;
-            usedKeys.add(k);
-            nextFab.push(it);
-          });
-          if (!merged.pppt) merged.pppt = { ...base.pppt };
-          merged.pppt.fabrica = nextFab;
+            byKey.delete('desgerminacion');
+
+            const usedKeys = new Set();
+            const nextFab = DEFAULTS.pppt.fabrica.map((label) => {
+              const k = normLabel(label);
+              usedKeys.add(k);
+              if (byKey.has(k)) {
+                const existing = byKey.get(k);
+                return { ...existing, name: label };
+              }
+              return { id: uid('pf'), name: label, checked: false, time: '', st: 'ok' };
+            });
+            // Conservar cualquier otro punto personalizado que el usuario haya agregado manualmente
+            currentFab.forEach((it) => {
+              if (!it || typeof it !== 'object') return;
+              const k = normLabel(it.name);
+              if (!k || k === 'desgerminacion' || usedKeys.has(k)) return;
+              usedKeys.add(k);
+              nextFab.push(it);
+            });
+            if (!merged.pppt) merged.pppt = { ...base.pppt };
+            merged.pppt.fabrica = nextFab;
+          }
+
+          // Migración v1.5: agregar Enfriadora 57, 56, 53 y 21 a Hisopados (Ambiental) sin duplicar
+          if (!merged.hisopados) merged.hisopados = { ...base.hisopados };
+          if (!Array.isArray(merged.hisopados.ambiental)) {
+            merged.hisopados.ambiental = base.hisopados.ambiental;
+          } else {
+            const existingAmbKeys = new Set(merged.hisopados.ambiental.map(it => normLabel(it && it.name)));
+            ['Enfriadora 57', 'Enfriadora 56', 'Enfriadora 53', 'Enfriadora 21'].forEach((label) => {
+              const k = normLabel(label);
+              if (!existingAmbKeys.has(k)) {
+                merged.hisopados.ambiental.push({ id: uid('sa'), name: label, st: 'skip' });
+                existingAmbKeys.add(k);
+              }
+            });
+          }
+
           merged.schemaVersion = SCHEMA_VERSION;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (_) {}
         }
